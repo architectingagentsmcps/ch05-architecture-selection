@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "chapter": 5,
+  "base_url": "http://127.0.0.1:8284",
+  "checks": [
+    "chapter-specific overview and goal",
+    "measured changing-workload ADR and adverse rows",
+    "stable workload selects simpler lookup",
+    "390px chapter lab has no document-level horizontal overflow",
+    "shared stable-source comparison preserved",
+    "all seven ingested original source records visible",
+    "dynamic endpoint inventory and locally served Swagger",
+    "chapter-specific concepts and source-code explanation",
+    "seven chapter-specific questions grade with rationales"
+  ],
+  "page_errors": [],
+  "scope": "Author-machine browser rehearsal, not independent learner/device proof"
+}

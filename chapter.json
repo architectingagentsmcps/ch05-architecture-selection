@@ -1,0 +1,100 @@
+{
+  "number": 5,
+  "slug": "architecture-selection",
+  "title": "Choosing an Architecture Before a Framework",
+  "goal": "Measure the same workloads, select the simplest eligible candidate, and produce an ADR.",
+  "port": 8284,
+  "knowledge": {
+    "about": "Chapter 5: Choosing an Architecture Before a Framework. Measure the same workloads, select the simplest eligible candidate, and produce an ADR. Original v1.1 starter corpus, single-user local lab, independent review pending, no real-device writes.",
+    "concept": "Measure the same workloads, select the simplest eligible candidate, and produce an ADR. Inspect the Chapter lab, change one input, then explain the failure.",
+    "patterns": "Measure the same workloads, select the simplest eligible candidate, and produce an ADR. Keep deterministic checks outside model authority. The common three-policy comparison remains available as a baseline.",
+    "code": "chapter_features.py implements this chapter's endpoints and contracts. core.py emits actual boundary events; network_math.py is shared pure arithmetic. The agent and MCP server remain separate modules and containers.",
+    "formulas": "Work must stay within admitted budgets. State revisions increment once per accepted command; selection uses hard eligibility, not invented scores."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What should guide architecture selection?",
+      "options": [
+        "Requirements and measured evidence",
+        "Framework popularity",
+        "The most agents",
+        "A hidden weighted score"
+      ],
+      "correct": 0,
+      "explanation": "Requirements and measured evidence."
+    },
+    {
+      "id": "q2",
+      "question": "What is the first choice for a stable known source?",
+      "options": [
+        "A supervisor team",
+        "A direct lookup if it meets the contract",
+        "An embedding service",
+        "A planner"
+      ],
+      "correct": 1,
+      "explanation": "A direct lookup if it meets the contract."
+    },
+    {
+      "id": "q3",
+      "question": "What must be shared in a fair comparison?",
+      "options": [
+        "Only the title",
+        "Only the provider",
+        "Workload and allowances",
+        "Only the screenshot"
+      ],
+      "correct": 2,
+      "explanation": "Workload and allowances."
+    },
+    {
+      "id": "q4",
+      "question": "What if no candidate meets every required case?",
+      "options": [
+        "Choose one silently",
+        "Drop adverse cases",
+        "Change the requirement after testing",
+        "Report no eligible candidate"
+      ],
+      "correct": 3,
+      "explanation": "Report no eligible candidate."
+    },
+    {
+      "id": "q5",
+      "question": "What does an ADR need besides a decision?",
+      "options": [
+        "Only a framework logo",
+        "Alternatives, evidence and revisit triggers",
+        "An invented performance score",
+        "A marketing claim"
+      ],
+      "correct": 1,
+      "explanation": "Alternatives, evidence and revisit triggers."
+    },
+    {
+      "id": "q6",
+      "question": "Is an unmeasured alternative proven worse?",
+      "options": [
+        "Yes",
+        "Only if simpler",
+        "No",
+        "Only if deterministic"
+      ],
+      "correct": 2,
+      "explanation": "No."
+    },
+    {
+      "id": "q7",
+      "question": "What is the lesson of the changed-reference fixture?",
+      "options": [
+        "A hard-coded path is brittle under that controlled change",
+        "LLMs always win",
+        "Every workflow fails",
+        "Production scale is established"
+      ],
+      "correct": 0,
+      "explanation": "A hard-coded path is brittle under that controlled change."
+    }
+  ]
+}

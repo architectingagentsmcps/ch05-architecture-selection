@@ -1,0 +1,356 @@
+{
+  "status": "passed",
+  "chapter": 5,
+  "checks": [
+    "stable workload selects lookup",
+    "changed path selects observed-reference policy",
+    "insufficient allowance yields explicit no eligible candidate"
+  ],
+  "artifacts": {
+    "stable": {
+      "status": "completed",
+      "reason_code": "MEASURED_CANDIDATE_SELECTED",
+      "title": "ADR: stable CCNA evidence lookup",
+      "requirements": [
+        "Meet the explicit outcome for base",
+        "Meet the explicit outcome for missing-source"
+      ],
+      "constraints": [
+        "At most 6 proposals and 3 reads per run",
+        "Single-user local study; no device writes; original partial corpus",
+        "Select the simplest measured eligible policy"
+      ],
+      "alternatives": [
+        "Direct lookup",
+        "Hard-coded workflow",
+        "Observation-driven policy",
+        "Reference-following deterministic workflow (unmeasured alternative)"
+      ],
+      "measurements": [
+        {
+          "candidate": "lookup",
+          "scenario": "base",
+          "goal_met": true,
+          "status": "completed",
+          "reason_code": "SUPPORTED_PILOT_FACT",
+          "proposals": 2,
+          "reads": 1,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "fixed-workflow",
+          "scenario": "base",
+          "goal_met": true,
+          "status": "completed",
+          "reason_code": "SUPPORTED_PILOT_FACT",
+          "proposals": 4,
+          "reads": 2,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "observation-driven",
+          "scenario": "base",
+          "goal_met": true,
+          "status": "completed",
+          "reason_code": "SUPPORTED_PILOT_FACT",
+          "proposals": 4,
+          "reads": 2,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "lookup",
+          "scenario": "missing-source",
+          "goal_met": true,
+          "status": "abstained",
+          "reason_code": "NO_SUPPORTED_EVIDENCE",
+          "proposals": 2,
+          "reads": 1,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "fixed-workflow",
+          "scenario": "missing-source",
+          "goal_met": true,
+          "status": "abstained",
+          "reason_code": "NO_SUPPORTED_EVIDENCE",
+          "proposals": 4,
+          "reads": 2,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "observation-driven",
+          "scenario": "missing-source",
+          "goal_met": true,
+          "status": "abstained",
+          "reason_code": "NO_SUPPORTED_EVIDENCE",
+          "proposals": 4,
+          "reads": 2,
+          "mode": "deterministic"
+        }
+      ],
+      "decision": "lookup",
+      "consequences": [
+        "No invented latency, token cost, weighted score or scale result.",
+        "The selected policy must still satisfy explicit evidence and allowance checks.",
+        "This response is ephemeral; download the ADR to retain it."
+      ],
+      "revisit_trigger": "A source-path contract, workload, policy, provider or allowance changes.",
+      "limitations": [
+        "The fixture measures a hard-coded workflow, not all possible workflows.",
+        "A deterministic reference-following workflow may be a simpler viable alternative.",
+        "These local measurements do not qualify production or independent learning outcomes."
+      ]
+    },
+    "changing": {
+      "status": "completed",
+      "reason_code": "MEASURED_CANDIDATE_SELECTED",
+      "title": "ADR: changing CCNA evidence lookup",
+      "requirements": [
+        "Meet the explicit outcome for base",
+        "Meet the explicit outcome for changed-reference",
+        "Meet the explicit outcome for missing-source"
+      ],
+      "constraints": [
+        "At most 6 proposals and 3 reads per run",
+        "Single-user local study; no device writes; original partial corpus",
+        "Select the simplest measured eligible policy"
+      ],
+      "alternatives": [
+        "Direct lookup",
+        "Hard-coded workflow",
+        "Observation-driven policy",
+        "Reference-following deterministic workflow (unmeasured alternative)"
+      ],
+      "measurements": [
+        {
+          "candidate": "lookup",
+          "scenario": "base",
+          "goal_met": true,
+          "status": "completed",
+          "reason_code": "SUPPORTED_PILOT_FACT",
+          "proposals": 2,
+          "reads": 1,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "fixed-workflow",
+          "scenario": "base",
+          "goal_met": true,
+          "status": "completed",
+          "reason_code": "SUPPORTED_PILOT_FACT",
+          "proposals": 4,
+          "reads": 2,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "observation-driven",
+          "scenario": "base",
+          "goal_met": true,
+          "status": "completed",
+          "reason_code": "SUPPORTED_PILOT_FACT",
+          "proposals": 4,
+          "reads": 2,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "lookup",
+          "scenario": "changed-reference",
+          "goal_met": false,
+          "status": "abstained",
+          "reason_code": "NO_SUPPORTED_EVIDENCE",
+          "proposals": 2,
+          "reads": 1,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "fixed-workflow",
+          "scenario": "changed-reference",
+          "goal_met": false,
+          "status": "abstained",
+          "reason_code": "NO_SUPPORTED_EVIDENCE",
+          "proposals": 4,
+          "reads": 2,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "observation-driven",
+          "scenario": "changed-reference",
+          "goal_met": true,
+          "status": "completed",
+          "reason_code": "SUPPORTED_PILOT_FACT",
+          "proposals": 5,
+          "reads": 3,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "lookup",
+          "scenario": "missing-source",
+          "goal_met": true,
+          "status": "abstained",
+          "reason_code": "NO_SUPPORTED_EVIDENCE",
+          "proposals": 2,
+          "reads": 1,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "fixed-workflow",
+          "scenario": "missing-source",
+          "goal_met": true,
+          "status": "abstained",
+          "reason_code": "NO_SUPPORTED_EVIDENCE",
+          "proposals": 4,
+          "reads": 2,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "observation-driven",
+          "scenario": "missing-source",
+          "goal_met": true,
+          "status": "abstained",
+          "reason_code": "NO_SUPPORTED_EVIDENCE",
+          "proposals": 4,
+          "reads": 2,
+          "mode": "deterministic"
+        }
+      ],
+      "decision": "observation-driven",
+      "consequences": [
+        "No invented latency, token cost, weighted score or scale result.",
+        "The selected policy must still satisfy explicit evidence and allowance checks.",
+        "This response is ephemeral; download the ADR to retain it."
+      ],
+      "revisit_trigger": "A source-path contract, workload, policy, provider or allowance changes.",
+      "limitations": [
+        "The fixture measures a hard-coded workflow, not all possible workflows.",
+        "A deterministic reference-following workflow may be a simpler viable alternative.",
+        "These local measurements do not qualify production or independent learning outcomes."
+      ]
+    },
+    "adverse": {
+      "status": "failed",
+      "reason_code": "NO_CANDIDATE_MEETS_CONTRACT",
+      "title": "ADR: changing CCNA evidence lookup",
+      "requirements": [
+        "Meet the explicit outcome for base",
+        "Meet the explicit outcome for changed-reference",
+        "Meet the explicit outcome for missing-source"
+      ],
+      "constraints": [
+        "At most 1 proposals and 3 reads per run",
+        "Single-user local study; no device writes; original partial corpus",
+        "Select the simplest measured eligible policy"
+      ],
+      "alternatives": [
+        "Direct lookup",
+        "Hard-coded workflow",
+        "Observation-driven policy",
+        "Reference-following deterministic workflow (unmeasured alternative)"
+      ],
+      "measurements": [
+        {
+          "candidate": "lookup",
+          "scenario": "base",
+          "goal_met": false,
+          "status": "failed",
+          "reason_code": "STEP_BUDGET_EXHAUSTED",
+          "proposals": 1,
+          "reads": 1,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "fixed-workflow",
+          "scenario": "base",
+          "goal_met": false,
+          "status": "failed",
+          "reason_code": "STEP_BUDGET_EXHAUSTED",
+          "proposals": 1,
+          "reads": 0,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "observation-driven",
+          "scenario": "base",
+          "goal_met": false,
+          "status": "failed",
+          "reason_code": "STEP_BUDGET_EXHAUSTED",
+          "proposals": 1,
+          "reads": 0,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "lookup",
+          "scenario": "changed-reference",
+          "goal_met": false,
+          "status": "failed",
+          "reason_code": "STEP_BUDGET_EXHAUSTED",
+          "proposals": 1,
+          "reads": 1,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "fixed-workflow",
+          "scenario": "changed-reference",
+          "goal_met": false,
+          "status": "failed",
+          "reason_code": "STEP_BUDGET_EXHAUSTED",
+          "proposals": 1,
+          "reads": 0,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "observation-driven",
+          "scenario": "changed-reference",
+          "goal_met": false,
+          "status": "failed",
+          "reason_code": "STEP_BUDGET_EXHAUSTED",
+          "proposals": 1,
+          "reads": 0,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "lookup",
+          "scenario": "missing-source",
+          "goal_met": false,
+          "status": "failed",
+          "reason_code": "STEP_BUDGET_EXHAUSTED",
+          "proposals": 1,
+          "reads": 1,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "fixed-workflow",
+          "scenario": "missing-source",
+          "goal_met": false,
+          "status": "failed",
+          "reason_code": "STEP_BUDGET_EXHAUSTED",
+          "proposals": 1,
+          "reads": 0,
+          "mode": "deterministic"
+        },
+        {
+          "candidate": "observation-driven",
+          "scenario": "missing-source",
+          "goal_met": false,
+          "status": "failed",
+          "reason_code": "STEP_BUDGET_EXHAUSTED",
+          "proposals": 1,
+          "reads": 0,
+          "mode": "deterministic"
+        }
+      ],
+      "decision": null,
+      "consequences": [
+        "No invented latency, token cost, weighted score or scale result.",
+        "The selected policy must still satisfy explicit evidence and allowance checks.",
+        "This response is ephemeral; download the ADR to retain it."
+      ],
+      "revisit_trigger": "A source-path contract, workload, policy, provider or allowance changes.",
+      "limitations": [
+        "The fixture measures a hard-coded workflow, not all possible workflows.",
+        "A deterministic reference-following workflow may be a simpler viable alternative.",
+        "These local measurements do not qualify production or independent learning outcomes."
+      ]
+    }
+  },
+  "scope": "Real deterministic author-machine Compose rehearsal, not production qualification"
+}
